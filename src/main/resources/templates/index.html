@@ -1,4 +1,4 @@
-<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head><title>RailConnect</title><link rel="stylesheet" href="/style.css"></head><body>
+<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head><title>RailConnect</title><link rel="stylesheet" href="@{/style.css}"></head><body>
 <nav><a class="brand" href="/">RailConnect</a><span><a href="/pnr">PNR Status</a> <a href="/history">My Bookings</a>
 <a th:if="${!loggedIn}" href="/login">Login</a><a th:if="${!loggedIn}" href="/register">Register</a>
 <a th:if="${loggedIn}" href="/logout">Logout</a></span></nav>
