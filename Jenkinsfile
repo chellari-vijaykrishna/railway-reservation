@@ -51,8 +51,8 @@ pipeline {
                 sh '''
                     curl --fail --show-error \
                     --user "${TOMCAT_USER}:${TOMCAT_PASSWORD}" \
-                    --upload-file target/ap-temple-directory.war \
-                    "${TOMCAT_HOST}manager/text/deploy?path=/ap-temple-directory&update=true"
+                    --upload-file target/railway-reservation.war \
+                    "${TOMCAT_HOST}manager/text/deploy?path=/railway-reservation&update=true"
                 '''
             }
         }
