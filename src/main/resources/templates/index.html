@@ -1,0 +1,9 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head><title>RailConnect</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><a class="brand" href="/">RailConnect</a><span><a href="/pnr">PNR Status</a> <a href="/history">My Bookings</a>
+<a th:if="${!loggedIn}" href="/login">Login</a><a th:if="${!loggedIn}" href="/register">Register</a>
+<a th:if="${loggedIn}" href="/logout">Logout</a></span></nav>
+<header class="hero"><h1>Plan your journey. Travel with confidence.</h1><p>Demo railway reservation portal inspired by common railway booking workflows.</p>
+<form action="/search" method="get" class="search"><input name="from" placeholder="From station" required><input name="to" placeholder="To station" required><input type="date" name="date" required><button>Search trains</button></form>
+<p class="muted" th:if="${loggedIn}">Welcome, <b th:text="${username}"></b></p><p class="muted" th:unless="${loggedIn}">Demo login: <b>demo</b> / <b>demo123</b></p></header>
+<main><h2>Popular demo trains</h2><div class="cards"><article class="card" th:each="t:${trains}"><h3 th:text="${t.name}"></h3><p><b th:text="${t.number}"></b> · <span th:text="${t.from}"></span> → <span th:text="${t.to}"></span></p><p th:text="${t.departure}+' – '+${t.arrival}"></p><p>From ₹<span th:text="${t.fare}"></span></p></article></div>
+<div class="notice">Training/demo project only. Not affiliated with IRCTC or Indian Railways. No live railway inventory or real payments.</div></main></body></html>
