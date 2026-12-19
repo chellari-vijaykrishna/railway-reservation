@@ -12,6 +12,14 @@ pipeline {
         TOMCAT_PASSWORD = 'password'
     }
 
+     parameters {
+        choice(
+            name: 'BRANCH_NAME',
+            choices: ['main', 'dev', 'uat'],
+            description: 'Select Git branch'
+        )
+    }
+
     stages {
         stage('Checkout') {
             steps {
