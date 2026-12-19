@@ -1,0 +1,62 @@
+
+pipeline {
+    agent any
+
+    tools {
+        maven 'maven'
+    }
+
+    environment {
+        TOMCAT_HOST = 'http://18.61.73.48:8080/'
+        TOMCAT_USER = 'vijay'
+        TOMCAT_PASSWORD = 'password'
+    }
+
+    parameters {
+        choice(
+            name: 'BRANCH_NAME',
+            choices: ['main', 'dev', 'uat'],
+            description: 'Select Git branch'
+        )
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: "${params.BRANCH_NAME}",
+                    url: 'https://github.com/chellari-vijaykrishna/railway-reservation.git'
+            }
+        }
+
+        stage('Build & Sonar') {
+            steps {
+                parallel(
+                    'BUILD': {
+                        sh 'mvn clean package'
+                    },
+                    'SONAR': {
+                        sh 'mvn sonar:sonar'
+                    }
+                )
+            }
+        }
+
+        stage('Nexus & Deploy to External Tomcat') {
+            steps {
+                parallel(
+                    'Nexus': {
+                        sh 'mvn deploy'
+                    },
+                    'Deploy to External Tomcat': {
+                        sh '''
+                            curl --fail --show-error \
+                            --user "${TOMCAT_USER}:${TOMCAT_PASSWORD}" \
+                            --upload-file target/railway-reservation.war \
+                            "${TOMCAT_HOST}manager/text/deploy?path=/railway-reservation&update=true"
+                        '''
+                    }
+                )
+            }
+        }
+    }
+}
