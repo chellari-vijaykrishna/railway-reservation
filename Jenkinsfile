@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -25,7 +26,7 @@ pipeline {
             }
         }
 
-       stage('Sonar') {
+        stage('Sonar') {
             steps {
                 sh 'mvn sonar:sonar'
             }
@@ -40,12 +41,11 @@ pipeline {
         stage('Deploy to External Tomcat') {
             steps {
                 sh '''
-   curl --fail --show-error \
-  --user "${TOMCAT_USER}:${TOMCAT_PASSWORD}" \
-  --upload-file target/ap-temple-directory.war \
-  "${TOMCAT_HOST}manager/text/deploy?path=/ap-temple-directory&update=true"
-                    '''
-                }
+                    curl --fail --show-error \
+                    --user "${TOMCAT_USER}:${TOMCAT_PASSWORD}" \
+                    --upload-file target/ap-temple-directory.war \
+                    "${TOMCAT_HOST}manager/text/deploy?path=/ap-temple-directory&update=true"
+                '''
             }
         }
     }
